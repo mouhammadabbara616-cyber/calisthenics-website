@@ -19,7 +19,7 @@
       <nav class="nav-links" aria-label="التنقل الرئيسي">
         <a href="#exercises">التمارين (8)</a>
         <a href="#nutrition">البرنامج الغذائي</a>
-        <a href="#measurements">الطول والوزن</a>
+        <a href="#measurements">حاسبة السعرات</a>
       </nav>
       <div class="coach-pill">
         <span>المدرب:</span>
@@ -40,12 +40,12 @@
           <h1>برنامج <span>الكالستنكس</span> اليومي للأبطال</h1>
           <p>
             خطة تدريبية متكاملة من 8 حركات أساسية للتنفيذ يومياً طوال أيام الأسبوع، مع مؤقّت ذكي لكل حركة،
-            وبرنامج غذائي صحي مخصص لطلاب الصف الرابع، وأداة لقياس ومتابعة الطول والوزن.
+            وبرنامج غذائي صحي مخصص لطلاب الصف الرابع، وحاسبة للسعرات الحرارية اليومية مع متابعة الطول والوزن.
           </p>
           <div class="hero-actions">
             <a href="#exercises" class="btn btn-primary">ابدأ التمارين الآن</a>
             <a href="#nutrition" class="btn btn-outline">البرنامج الغذائي</a>
-            <a href="#measurements" class="btn btn-outline">قياس الطول والوزن</a>
+            <a href="#measurements" class="btn btn-outline">حاسبة السعرات والقياسات</a>
           </div>
         </div>
 
@@ -198,19 +198,19 @@
       </div>
     </section>
 
-    <!-- Height & Weight Measurement Section -->
+    <!-- Calories & Height/Weight Measurement Section -->
     <section id="measurements" class="section">
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">متابعة النمو الشهري</span>
-            <h2>قياس الطول والوزن</h2>
+            <span class="section-kicker">الطاقة اليومية ومتابعة النمو</span>
+            <h2>حاسبة السعرات الحرارية والطول والوزن</h2>
           </div>
         </div>
 
         <div class="measure-layout">
           <form id="measure-form" class="measure-card">
-            <h3>أدخل قياسات الطالب</h3>
+            <h3>أدخل بيانات الطالب</h3>
             <div class="form-grid">
               <div class="form-group">
                 <label for="student-name">اسم الطالب (اختياري)</label>
@@ -221,6 +221,21 @@
                 <input type="number" id="student-age" value="10" min="7" max="15" required />
               </div>
               <div class="form-group">
+                <label for="student-gender">الجنس</label>
+                <select id="student-gender">
+                  <option value="boy">ولد</option>
+                  <option value="girl">بنت</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="student-activity">مستوى النشاط</label>
+                <select id="student-activity">
+                  <option value="low">خفيف (لعب بسيط)</option>
+                  <option value="active" selected>نشيط (تمرين كالستنكس يومي)</option>
+                  <option value="very_active">نشيط جداً (تمرين + رياضة إضافية)</option>
+                </select>
+              </div>
+              <div class="form-group">
                 <label for="student-height">الطول (سم)</label>
                 <input type="number" id="student-height" placeholder="مثال: 138" min="90" max="200" step="0.5" required />
               </div>
@@ -229,13 +244,13 @@
                 <input type="number" id="student-weight" placeholder="مثال: 32" min="15" max="120" step="0.1" required />
               </div>
             </div>
-            <button type="submit" class="btn btn-primary full-width">احسب واحفظ القياس</button>
+            <button type="submit" class="btn btn-primary full-width">احسب السعرات واحفظ القياس</button>
           </form>
 
           <div class="measure-card">
-            <h3>نتيجة القياس وسجل المتابعة</h3>
+            <h3>السعرات اليومية المطلوبة وسجل القياسات</h3>
             <div id="measure-result" class="measure-result empty">
-              أدخل الطول والوزن لحساب مؤشر الكتلة وحفظ القياس في السجل.
+              أدخل العمر والطول والوزن لحساب السعرات الحرارية اليومية المطلوبة وحفظ القياس في السجل.
             </div>
             <div class="history-header">
               <h4>سجل القياسات المحفوظة</h4>

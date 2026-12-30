@@ -111,7 +111,7 @@ const EXERCISES = [
 ];
 
 const STORAGE_CHECKS = "cali_elementary_checks_v1";
-const STORAGE_MEASURES = "cali_elementary_measures_v1";
+const STORAGE_MEASURES = "cali_elementary_measures_v2";
 
 let checkState = JSON.parse(localStorage.getItem(STORAGE_CHECKS) || "{}");
 let measureHistory = JSON.parse(localStorage.getItem(STORAGE_MEASURES) || "[]");
@@ -328,7 +328,23 @@ function closeModal() {
   modal.setAttribute("aria-hidden", "true");
 }
 
-/* Measurement Logic */
+/* Pediatric Daily Calories (IOM EER formula) + Growth Tracking */
+function calculateDailyCalories(age, gender, heightCm, weightKg, activity) {
+  const hMeters = heightCm / 100;
+  let pa = 1.26;
+  let eer = 0;
+
+  if (gender === "boy") {
+    pa = activity === "low" ? 1.13 : activity === "very_active" ? 1.42 : 1.26;
+    eer = 88.5 - 61.9 * age + pa * (26.7 * weightKg + 903 * hMeters) + 25;
+  } else {
+    pa = activity === "low" ? 1.16 : activity === "very_active" ? 1.56 : 1.31;
+    eer = 135.3 - 30.8 * age + pa * (10.0 * weightKg + 934 * hMeters) + 25;
+  }
+
+  return Math.round(eer / 10) * 10;
+}
+
 function renderMeasureHistory() {
   const container = document.getElementById("measure-history");
   if (!measureHistory.length) {
@@ -346,7 +362,7 @@ function renderMeasureHistory() {
           <span style="color:var(--muted); font-size:0.8rem;"> (${m.date})</span>
         </div>
         <div>
-          <span>${m.height} سم</span> • <span>${m.weight} كجم</span> • <strong style="color:var(--red-bright);">BMI ${m.bmi}</strong>
+          <span>${m.height} سم</span> • <span>${m.weight} كجم</span> • <strong style="color:var(--red-bright);">${m.calories} سعرة/يوم</strong>
         </div>
       </div>
     `
@@ -358,35 +374,41 @@ document.getElementById("measure-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("student-name").value.trim();
   const age = Number(document.getElementById("student-age").value);
+  const gender = document.getElementById("student-gender").value;
+  const activity = document.getElementById("student-activity").value;
   const height = Number(document.getElementById("student-height").value);
   const weight = Number(document.getElementById("student-weight").value);
 
-  if (!height || !weight) return;
-  const hMeters = height / 100;
-  const bmi = Number((weight / (hMeters * hMeters)).toFixed(1));
+  if (!height || !weight || !age) return;
 
-  let feedback = "مؤشر متوازن وممتاز لمرحلة النمو في الصف الرابع! استمر على التمارين والغذاء الصحي.";
-  if (bmi < 14.5) {
-    feedback = "الوزن يبدو خفيفاً نسبياً لهذا العمر؛ احرص على الوجبات المغذية المتكاملة واستشر طبيب الأطفال لمتابعة منحنى النمو.";
-  } else if (bmi > 20.5) {
-    feedback = "التركيز على الحركة اليومية وشرب الماء وتقليل السكريات سيساعدك كثيراً؛ ويُفضّل مراجعة منحنى النمو مع طبيب الأطفال.";
-  }
+  const calories = calculateDailyCalories(age, gender, height, weight, activity);
+  const breakfastCal = Math.round(calories * 0.25);
+  const lunchCal = Math.round(calories * 0.35);
+  const dinnerCal = Math.round(calories * 0.25);
+  const snacksCal = calories - (breakfastCal + lunchCal + dinnerCal);
 
   const resultEl = document.getElementById("measure-result");
   resultEl.classList.remove("empty");
   resultEl.innerHTML = `
-    <div class="bmi-number">BMI: ${bmi}</div>
+    <div class="bmi-number">${calories.toLocaleString("en-US")} سعرة حرارية / يومياً</div>
     <p style="margin-top:0.35rem;"><strong>الطول:</strong> ${height} سم • <strong>الوزن:</strong> ${weight} كجم • <strong>العمر:</strong> ${age} سنوات</p>
-    <p class="bmi-note">${feedback}</p>
-    <p class="bmi-note" style="font-size:0.78rem;">ملاحظة: تقييم الأطفال يعتمد رسمياً على منحنيات النمو حسب العمر والجنس لدى طبيب الأطفال.</p>
+    <div class="macro-split">
+      <span><strong>الفطور:</strong> ~${breakfastCal} سعرة</span>
+      <span><strong>الغداء:</strong> ~${lunchCal} سعرة</span>
+      <span><strong>العشاء:</strong> ~${dinnerCal} سعرة</span>
+      <span><strong>الوجبات الخفيفة:</strong> ~${snacksCal} سعرة</span>
+    </div>
+    <p class="bmi-note">هذه هي الطاقة اليومية التقريبية لدعم النمو الصحي وتمرين الكالستنكس في هذا العمر (ليست حمية لإنقاص الوزن).</p>
   `;
 
   measureHistory.push({
     name,
     age,
+    gender,
+    activity,
     height,
     weight,
-    bmi,
+    calories,
     date: new Date().toLocaleDateString("ar-EG")
   });
   localStorage.setItem(STORAGE_MEASURES, JSON.stringify(measureHistory));
