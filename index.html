@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كالستنكس | Calisthenics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">CALI<span>STHENICS</span></a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#hero">الرئيسية</a>
+        <a href="#skills">المهارات والتمارين</a>
+        <a href="#programs">البرامج</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-content">
+        <span class="badge">قوة وزن الجسم</span>
+        <h1>احترف رياضة <span>الكالستنكس</span> خطوة بخطوة</h1>
+        <p>دليلك التفاعلي لإتقان حركات الكالستنكس الأساسية والمتقدمة بالصور وشرح التنفيذ الصحيح.</p>
+        <div class="hero-actions">
+          <a href="#skills" class="btn btn-primary">استكشف المهارات</a>
+          <a href="#programs" class="btn btn-outline">تدرّج المستويات</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>المهارات والتمارين</h2>
+          <div class="filters" role="group" aria-label="تصفية حسب المستوى">
+            <button class="filter-btn active" data-level="all">الكل</button>
+            <button class="filter-btn" data-level="beginner">مبتدئ</button>
+            <button class="filter-btn" data-level="intermediate">متوسط</button>
+            <button class="filter-btn" data-level="advanced">متقدم</button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <section id="programs" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>مسار التطور</h2>
+        </div>
+        <div class="levels-grid">
+          <article class="level-card">
+            <h3>المستوى الأساسي</h3>
+            <p>بناء القوة التأسيسية للضغط والسحب والثبات والتحكم بالوزن.</p>
+          </article>
+          <article class="level-card">
+            <h3>المستوى المتوسط</h3>
+            <p>الانتقال للحركات الديناميكية وزيادة القوة النسبية والتوازن.</p>
+          </article>
+          <article class="level-card">
+            <h3>المستوى المتقدم</h3>
+            <p>إتقان مهارات الثبات العالي مثل البلانش والفرونت ليفر والهيومان فلاج.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="skill-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close aria-label="إغلاق">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> موقع الكالستنكس — مبني من الصفر.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
